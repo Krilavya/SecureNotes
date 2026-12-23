@@ -25,7 +25,7 @@ Java 17+, Spring Boot 3.5.3, Maven, Spring MVC, Thymeleaf, Spring Security, Spri
 4. Open http://localhost:8080 / http://localhost:8081
 5. Select **Create an account**, register, then sign in.
 
-H2 is configured as a file database at `./data/securedata`, so records persist after stopping/restarting the app. H2 console is at http://localhost:8080/h2-console during local development. JDBC URL: `jdbc:h2:file:./data/securedata;AUTO_SERVER=TRUE`, username `sa`, blank password.
+H2 is configured as a file database at `./data/securedata`, so records persist after stopping/restarting the app. H2 console is at http://localhost:8080/h2-console  or http://localhost:8081/h2-console during local development. JDBC URL: `jdbc:h2:file:./data/securedata;AUTO_SERVER=TRUE`, username `sa`, blank password.
 
 ## Run with PostgreSQL
 1. Install and start PostgreSQL; create a database named `securedata`.

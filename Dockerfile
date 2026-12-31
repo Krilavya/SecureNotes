@@ -1,9 +1,16 @@
-FROM eclipse-temurin:17
+﻿FROM maven:3.9.9-eclipse-temurin-17 AS build
 
 WORKDIR /app
 
-COPY target/*.jar app.jar
+COPY pom.xml .
+COPY src ./src
 
-EXPOSE 10000
+RUN mvn -B -DskipTests package
 
-ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=10000"]
+FROM eclipse-temurin:17-jre
+
+WORKDIR /app
+
+COPY --from=build /app/target/*.jar app.jar
+
+CMD ["sh", "-c", "java -jar app.jar --spring.profiles.active=prod --server.port=${PORT:-8081}"]
